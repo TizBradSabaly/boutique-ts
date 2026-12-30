@@ -1,7 +1,6 @@
 import "./style.css";
 import { catalogue } from "./catalogue.ts";
-import { estTri, formatPrix, trierProduits } from "./outils.ts";
-import { ajouterAuPanier, changerQuantite, codeValide, nombreArticles, quantiteDans, resumeCommande, retirerDuPanier } from "./panier.ts";import type { LignePanier, Produit, Tri } from "./types.ts";
+import { estTri, formatPrix, panierVersTexte, texteVersPanier, trierProduits } from "./outils.ts";import { ajouterAuPanier, changerQuantite, codeValide, nombreArticles, quantiteDans, resumeCommande, retirerDuPanier } from "./panier.ts";import type { LignePanier, Produit, Tri } from "./types.ts";
 
 function trouver<T extends HTMLElement>(selecteur: string): T {
   const element = document.querySelector<T>(selecteur);
@@ -28,7 +27,7 @@ const zoneRemise = trouver<HTMLSpanElement>("#remise");
 const zoneLivraison = trouver<HTMLSpanElement>("#livraison");
 let codeApplique = "";
 
-let panier: LignePanier[] = [];
+let panier: LignePanier[] = texteVersPanier(localStorage.getItem("boutique-panier"), catalogue);
 let tri: Tri = "aucun";
 
 function creerCarte(produit: Produit): HTMLElement {
@@ -128,6 +127,9 @@ function afficherPanier(): void {
   compteur.textContent = String(nombreArticles(panier));
   messageVide.hidden = panier.length > 0;
   boutonVider.disabled = panier.length === 0;
+  localStorage.setItem("boutique-panier", panierVersTexte(panier));
+  localStorage.setItem("boutique-panier", "{pas du json")
+  localStorage.setItem("boutique-panier", '[{"id":5,"quantite":99},{"id":4,"quantite":1},{"id":42,"quantite":1}]')
     afficherCatalogue();
 }
 boutonVider.addEventListener("click", () => {
